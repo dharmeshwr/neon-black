@@ -1,4 +1,5 @@
-'use client'
+"use client";
+
 import { useState } from "react";
 import {
   BuildingsIcon,
@@ -6,179 +7,173 @@ import {
   ShoppingCartIcon,
   FilmSlateIcon,
   HeartbeatIcon,
-  ArrowRightIcon
 } from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
 
 const industries = [
   {
-    id: "retail",
+    id: "01",
+    slug: "retail",
     title: "Retail",
     subtitle: "Global Commerce",
-    description: "Headless commerce architectures that scale to millions of SKUs without latency.",
+    description:
+      "Headless commerce architectures that scale to millions of SKUs without latency.",
     icon: ShoppingCartIcon,
-    theme: {
-      text: "text-blue-400",
-      bg: "bg-blue-500/10",
-      border: "border-blue-500/30",
-      hover: "group-hover:text-blue-400"
-    }
   },
   {
-    id: "edtech",
+    id: "02",
+    slug: "edtech",
     title: "EdTech",
     subtitle: "Virtual Classrooms",
-    description: "Low-latency video streaming and interactive LMS platforms for the modern campus.",
+    description:
+      "Low-latency video streaming and interactive LMS platforms for the modern campus.",
     icon: GraduationCapIcon,
-    theme: {
-      text: "text-amber-400",
-      bg: "bg-amber-500/10",
-      border: "border-amber-500/30",
-      hover: "group-hover:text-amber-400"
-    }
   },
   {
-    id: "healthtech",
+    id: "03",
+    slug: "healthtech",
     title: "Healthcare",
     subtitle: "Telemedicine & EHR",
-    description: "HIPAA-compliant platforms for remote patient monitoring and secure medical data exchange.",
+    description:
+      "HIPAA-compliant platforms for remote patient monitoring and secure medical data exchange.",
     icon: HeartbeatIcon,
-    theme: {
-      text: "text-emerald-400",
-      bg: "bg-emerald-500/10",
-      border: "border-emerald-500/30",
-      hover: "group-hover:text-emerald-400"
-    }
   },
   {
-    id: "proptech",
+    id: "04",
+    slug: "proptech",
     title: "Estate",
     subtitle: "Smart Property",
-    description: "IoT integration for smart buildings and virtual reality tour experiences.",
+    description:
+      "IoT integration for smart buildings and virtual reality tour experiences.",
     icon: BuildingsIcon,
-    theme: {
-      text: "text-violet-400",
-      bg: "bg-violet-500/10",
-      border: "border-violet-500/30",
-      hover: "group-hover:text-violet-400"
-    }
   },
   {
-    id: "media",
+    id: "05",
+    slug: "media",
     title: "Media",
     subtitle: "Content Delivery",
-    description: "High-bandwidth streaming protocols and DRM protection for premium content.",
+    description:
+      "High-bandwidth streaming protocols and DRM protection for premium content.",
     icon: FilmSlateIcon,
-    theme: {
-      text: "text-rose-400",
-      bg: "bg-rose-500/10",
-      border: "border-rose-500/30",
-      hover: "group-hover:text-rose-400"
-    }
   },
 ];
 
 export default function IndustriesDirectory() {
-  // Track the currently hovered item (default to the first one)
-  const [activeId, setActiveId] = useState(industries[0].id);
-
-  // Find the active industry object to render the dynamic left panel
-  const activeIndustry = industries.find((item) => item.id === activeId) ?? industries[0];
+  const [activeIndustry, setActiveIndustry] = useState(industries[0]);
   const ActiveIcon = activeIndustry.icon;
 
   return (
-    <section className="py-24 bg-zinc-950 text-zinc-50 font-sans px-6 md:px-10 min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto w-full">
-
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 relative">
-
-          {/* Left Column: Sticky Dynamic Display */}
-          <div className="w-full lg:w-1/3 lg:sticky lg:top-32 h-max">
-            <h2 className="text-zinc-500 font-mono text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
-              <span className="w-8 h-px bg-zinc-700"></span>
-              Sector Expertise
-            </h2>
-            <h3 className="text-4xl md:text-6xl tracking-tight text-white mb-6">
-              Industry <br />
-              <span className="text-zinc-600">Experience.</span>
-            </h3>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-10">
-              Specialized digital infrastructure and architectural solutions tailored to the strict demands of specific global sectors.
+    <section
+      id="home-industries"
+      className="border-t border-foreground/10 bg-[#07080b] px-4 py-24 text-foreground md:px-8 lg:py-32"
+    >
+      <div className="mx-auto w-full max-w-[1540px]">
+        <div className="mb-16 flex flex-col items-center text-center md:mb-24">
+          <span className="text-xs font-medium uppercase tracking-[0.32em] text-foreground/35">
+            Industries
+          </span>
+          <div className="mt-8 flex w-full max-w-4xl flex-col items-center gap-5 border-t border-foreground/10 pt-8 md:flex-row md:justify-between md:text-left">
+            <p className="max-w-xl text-2xl font-semibold leading-tight tracking-tighter text-balance md:text-4xl">
+              Sector expertise for complex markets.
             </p>
-
-            {/* Dynamic Visual Indicator */}
-            <div className={`hidden lg:flex w-full aspect-square rounded-3xl border ${activeIndustry.theme.border} ${activeIndustry.theme.bg} transition-all duration-700 items-center justify-center relative overflow-hidden`}>
-              {/* Subtle background glow effect */}
-              <div className={`absolute inset-0 opacity-20 blur-3xl rounded-full ${activeIndustry.theme.bg} scale-150 transition-all duration-700`} />
-
-              <ActiveIcon
-                size={140}
-                weight="duotone"
-                className={`relative z-10 ${activeIndustry.theme.text} drop-shadow-2xl transition-all duration-500`}
-              />
-            </div>
+            <p className="max-w-sm text-right text-sm leading-relaxed text-foreground/45 md:text-base">
+              Specialized digital infrastructure tailored to global sectors.
+            </p>
           </div>
+        </div>
 
-          {/* Right Column: Interactive Directory Menu */}
-          <div className="w-full lg:w-2/3 flex flex-col gap-4">
-            {industries.map((item, index) => {
-              const isActive = activeId === item.id;
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <aside className="hidden lg:block">
+            <div className="sticky top-32">
+              <div className="rounded-xl border border-foreground/10 p-8">
+                <div className="mb-20 flex items-start justify-between gap-8">
+                  <span className="font-mono text-sm text-highlight">
+                    {activeIndustry.id}
+                  </span>
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-foreground/10 text-foreground/70">
+                    <ActiveIcon size={28} weight="light" />
+                  </div>
+                </div>
+
+                <p className="mb-4 font-mono text-xs uppercase tracking-[0.28em] text-highlight">
+                  {activeIndustry.subtitle}
+                </p>
+                <h3 className="max-w-md text-5xl font-semibold tracking-tighter text-foreground">
+                  {activeIndustry.title}
+                </h3>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/45">
+                  {activeIndustry.description}
+                </p>
+
+                <div className="group mt-10 inline-flex items-center gap-3 text-sm font-medium text-foreground/80">
+                  <span className="border-b border-dashed border-foreground/35 pb-1">
+                    Industry focus
+                  </span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div className="border-t border-foreground/10">
+            {industries.map((industry) => {
+              const IndustryIcon = industry.icon;
+              const isActive = activeIndustry.id === industry.id;
 
               return (
                 <article
-                  key={item.id}
-                  onMouseEnter={() => setActiveId(item.id)}
-                  className={`
-                    group relative flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 md:p-8 
-                    rounded-2xl border transition-all duration-500 cursor-pointer overflow-hidden
-                    ${isActive
-                      ? `bg-zinc-900 border-zinc-700 shadow-2xl`
-                      : `bg-zinc-950/50 border-zinc-800/50 hover:bg-zinc-900/50 hover:border-zinc-700/80`
-                    }
-                  `}
+                  key={industry.id}
+                  tabIndex={0}
+                  onMouseEnter={() => setActiveIndustry(industry)}
+                  onFocus={() => setActiveIndustry(industry)}
+                  className="group relative grid gap-6 border-b border-foreground/10 py-8 transition-colors duration-300 hover:bg-foreground/[0.025] focus-visible:bg-foreground/[0.025] focus-visible:outline-none md:grid-cols-[5rem_1fr_auto] md:items-center md:px-4 lg:py-10"
                 >
-                  {/* Subtle active state background highlight */}
-                  <div className={`absolute inset-0 opacity-0 transition-opacity duration-500 ${isActive ? 'opacity-100' : ''} ${item.theme.bg} pointer-events-none`} />
-
-                  {/* Left Side: Number, Icon & Text */}
-                  <div className="flex items-center gap-6 relative z-10 w-full sm:w-auto">
-                    <div className={`p-4 rounded-xl border transition-colors duration-300 ${isActive ? `bg-zinc-950 ${item.theme.border}` : 'bg-zinc-900 border-zinc-800 group-hover:bg-zinc-800'}`}>
-                      <item.icon size={28} weight={isActive ? "duotone" : "regular"} className={`transition-colors duration-300 ${isActive ? item.theme.text : 'text-zinc-400 ' + item.theme.hover}`} />
-                    </div>
-
-                    <div>
-                      <h4 className={`text-2xl md:text-3xl tracking-tight transition-colors duration-300 ${isActive ? 'text-zinc-50' : 'text-zinc-300 group-hover:text-zinc-100'}`}>
-                        {item.title}
-                      </h4>
-                      <p className={`font-mono text-[10px] md:text-xs uppercase tracking-widest mt-1 transition-colors duration-300 ${isActive ? item.theme.text : 'text-zinc-600'}`}>
-                        {item.subtitle}
-                      </p>
-                    </div>
+                  <div
+                    className={cn(
+                      "flex items-center gap-4 text-sm transition-colors md:block",
+                      isActive ? "text-highlight" : "text-foreground/30"
+                    )}
+                  >
+                    <span className="font-mono">{industry.id}</span>
+                    <span
+                      className={cn(
+                        "block h-px w-8 transition-colors md:mt-5",
+                        isActive ? "bg-highlight" : "bg-foreground/15"
+                      )}
+                    />
                   </div>
 
-                  {/* Right Side: Description & Arrow */}
-                  <div className="relative z-10 mt-6 sm:mt-0 sm:pl-8 sm:border-l border-zinc-800/50 max-w-sm flex items-center gap-6">
-                    <p className={`text-sm leading-relaxed transition-colors duration-300 ${isActive ? 'text-zinc-300' : 'text-zinc-500'}`}>
-                      {item.description}
+                  <div className="min-w-0">
+                    <div className="flex items-start gap-4 md:items-center">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-foreground/10 text-foreground/50 transition-colors group-hover:text-foreground md:hidden">
+                        <IndustryIcon size={22} weight="light" />
+                      </div>
+                      <div>
+                        <h3 className="text-3xl font-semibold tracking-tighter text-foreground transition-transform duration-300 group-hover:translate-x-1 md:text-5xl">
+                          {industry.title}
+                        </h3>
+                        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.28em] text-foreground/35 md:text-xs">
+                          {industry.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/45 md:text-base">
+                      {industry.description}
                     </p>
-
-                    {/* Animated Arrow Indicator */}
-                    <div className="hidden sm:flex shrink-0 w-10 h-10 items-center justify-center rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 overflow-hidden relative">
-                      <ArrowRightIcon
-                        size={16}
-                        className={`absolute transition-all duration-500 ${isActive ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'} ${item.theme.text}`}
-                      />
-                      <ArrowRightIcon
-                        size={16}
-                        className={`absolute transition-all duration-500 ${isActive ? 'translate-x-8 opacity-0' : 'translate-x-0 opacity-100'}`}
-                      />
-                    </div>
                   </div>
 
+                  <div className="flex items-center justify-between gap-5 md:justify-end">
+                    <div className="hidden h-14 w-14 items-center justify-center rounded-full border border-foreground/10 text-foreground/45 transition-all duration-300 group-hover:border-foreground/25 group-hover:text-foreground md:flex">
+                      <IndustryIcon size={24} weight="light" />
+                    </div>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-foreground/40 transition-all duration-300 group-hover:translate-x-1 group-hover:border-highlight/50 group-hover:text-foreground">
+                      &rarr;
+                    </span>
+                  </div>
                 </article>
               );
             })}
           </div>
-
         </div>
       </div>
     </section>

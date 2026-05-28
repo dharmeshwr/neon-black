@@ -8,23 +8,59 @@ import { useState, useEffect, FormEvent } from "react";
 import { XIcon, ArrowRightIcon, CaretRightIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
 import { CheckCircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
 
-const navLinks = [
+const leftNavLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
+];
+const rightNavLinks = [
   { name: "Services", href: "/services" },
   { name: "Contact", href: "/contact" },
 ];
+const navLinks = [...leftNavLinks, ...rightNavLinks];
+const hideNavSectionIds = ["home-services", "home-industries"];
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHero, setIsHero] = useState(true);
+  const [isNavHidden, setIsNavHidden] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setIsHero(window.scrollY < window.innerHeight);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = hideNavSectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+
+    const visibleSections = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.add(entry.target.id);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
+
+        setIsNavHidden(visibleSections.size > 0);
+      },
+      {
+        rootMargin: "-12% 0px -45% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
   }, []);
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -64,35 +100,55 @@ export default function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 inset-x-0 z-50 backdrop-blur-md font-sans border-b border-foreground/10 transition-all duration-300",
+          "fixed top-4 -translate-x-1/2 left-1/2 z-50 backdrop-blur-md font-sans rounded-full border-2 border-foreground/15 transition-all duration-300 ease-out",
+          isNavHidden && !isMobileMenuOpen
+            ? "-translate-y-24 opacity-0 pointer-events-none"
+            : "translate-y-0 opacity-100",
           isHero ? "bg-transparent" : "bg-background"
         )}
       >
-        <div className="max-w-[1540px] mx-auto px-6 md:px-10 h-15 flex items-center justify-between">
-          <Link href="/" className="z-50 relative group flex items-center gap-2" onClick={closeMobileMenu}>
-            <Image
-              src="/small_logo.png"
-              alt="Logo"
-              width={35}
-              height={35}
-            />
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "relative text-md transition-all duration-300 ease-out hover:text-foreground/70",
-                  )}
-                >
-                  {link.name}
-                </Link>
-              ))}
+        <div className="h-12 px-6 md:w-[500px] md:px-10 flex items-center">
+          <div className="flex w-full items-center gap-4">
+            <div className="hidden md:grid w-full grid-cols-[1fr_auto_1fr] items-center gap-10">
+              <div className="flex items-center justify-end gap-8">
+                {leftNavLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      "relative text-md transition-all duration-300 ease-out hover:text-foreground/70",
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/"
+                className="z-50 border-2 border-foreground/15 bg-background rounded-full p-1 group flex items-center justify-center"
+                onClick={closeMobileMenu}
+              >
+                <Image
+                  src="/small_logo.png"
+                  alt="Logo"
+                  width={60}
+                  height={60}
+                />
+              </Link>
+              <div className="flex items-center justify-start gap-8">
+                {rightNavLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      "relative text-md transition-all duration-300 ease-out hover:text-foreground/70",
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
             </div>
-
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden z-50 p-2 text-foreground"

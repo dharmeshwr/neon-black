@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import {
   DeviceMobile,
   PenNib,
@@ -8,124 +11,244 @@ import {
   Megaphone,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 const services = [
   {
     id: "01",
     slug: "web-mobile-apps",
     title: "Web & mobile apps",
-    description: "Native and cross-platform applications built for ultimate performance, scalability, and seamless user experiences.",
+    category: "Apps",
+    description:
+      "Native and cross-platform applications built for ultimate performance, scalability, and seamless user experiences.",
     icon: DeviceMobile,
-    className: "md:col-span-2 md:row-span-1",
-    gradient: "group-hover:from-blue-500/10 group-hover:to-cyan-500/10",
-    iconColor: "text-cyan-400"
   },
   {
     id: "02",
     slug: "ux-product-design",
     title: "UX & product design",
-    description: "Data-driven user interfaces and intuitive experiences that connect your brand with your audience on a deeper, functional level.",
+    category: "Design",
+    description:
+      "Data-driven user interfaces and intuitive experiences that connect your brand with your audience on a deeper, functional level.",
     icon: PenNib,
-    className: "md:col-span-1 md:row-span-2",
-    gradient: "group-hover:from-purple-500/10 group-hover:to-pink-500/10",
-    iconColor: "text-pink-400"
   },
   {
     id: "03",
     slug: "product-development",
     title: "Product development",
+    category: "Product",
     description: "From ideation to deployment, we engineer scalable platforms.",
     icon: Cube,
-    className: "md:col-span-1 md:row-span-1",
-    gradient: "group-hover:from-emerald-500/10 group-hover:to-teal-500/10",
-    iconColor: "text-emerald-400"
   },
   {
     id: "04",
     slug: "communication-design",
     title: "Communication design",
-    description: "Crafting compelling brand narratives through visual storytelling.",
+    category: "Brand",
+    description:
+      "Crafting compelling brand narratives through visual storytelling.",
     icon: Megaphone,
-    className: "md:col-span-1 md:row-span-1",
-    gradient: "group-hover:from-orange-500/10 group-hover:to-amber-500/10",
-    iconColor: "text-amber-400"
   },
   {
     id: "05",
     slug: "award-class-web-design",
     title: "Award-class web design",
-    description: "Visually stunning, high-performance websites that break the mold, tell your story, and leave a lasting impression.",
+    category: "Web",
+    description:
+      "Visually stunning, high-performance websites that break the mold, tell your story, and leave a lasting impression.",
     icon: Trophy,
-    className: "md:col-span-3 md:row-span-1",
-    gradient: "group-hover:from-indigo-500/10 group-hover:to-violet-500/10",
-    iconColor: "text-indigo-400"
   },
 ];
 
 export default function ServicesBentoGrid() {
-  return (
-    <section className="py-24 bg-[#0a0a0a] text-zinc-50 font-sans px-6 md:px-10 min-h-screen flex items-center">
-      <div className="max-w-6xl mx-auto w-full">
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeSlug, setActiveSlug] = useState(services[0].slug);
+  const [scrollDistance, setScrollDistance] = useState(0);
+  const activeService =
+    services.find((service) => service.slug === activeSlug) ?? services[0];
 
-        {/* Header */}
-        <div className="mb-12 max-w-2xl">
-          <h2 className="text-4xl md:text-5xl tracking-tight mb-4">
-            Our Capabilities
+  useLayoutEffect(() => {
+    const updateScrollDistance = () => {
+      if (!trackRef.current) return;
+
+      setScrollDistance(
+        Math.max(0, trackRef.current.scrollWidth - window.innerWidth)
+      );
+    };
+
+    updateScrollDistance();
+    window.addEventListener("resize", updateScrollDistance);
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(updateScrollDistance)
+        : null;
+
+    if (trackRef.current) {
+      resizeObserver?.observe(trackRef.current);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updateScrollDistance);
+      resizeObserver?.disconnect();
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance]);
+
+  return (
+    <>
+      <section
+        id="home-services-mobile"
+        className="border-t border-foreground/10 bg-[#05070a] px-4 py-20 text-foreground md:hidden"
+      >
+        <div className="mb-10">
+          <p className="text-xs font-medium uppercase tracking-[0.32em] text-foreground/35">
+            Services
+          </p>
+          <h2 className="mt-6 text-[2.65rem] font-semibold leading-[0.96] tracking-tighter text-foreground">
+            End-to-end delivery. One studio. Zero bottlenecks, zero handoff
+            delays.
           </h2>
-          <p className="text-zinc-400 text-lg">
-            Comprehensive digital solutions built for modern brands.
+          <p className="mt-6 text-sm leading-relaxed text-foreground/45">
+            Brand, product, web, mobile, and communication design under one
+            roof, moving at the speed your business demands.
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[250px] gap-4 md:gap-6">
-          {services.map((service) => (
-            <Link
-              key={service.id}
-              href={`/services/${service.slug}`}
-              className={cn(
-                "group relative overflow-hidden bg-zinc-900/50 border border-zinc-800/50 p-8 transition-all duration-500 hover:border-zinc-700 hover:shadow-2xl flex flex-col justify-between",
-                service.className
-              )}
-            >
-              {/* Animated Background Gradient */}
-              <div className={cn(
-                "absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 ease-out z-0",
-                service.gradient
-              )} />
+        <div className="grid gap-3">
+          {services.map((service) => {
+            const ServiceIcon = service.icon;
 
-              {/* Top Row: Icon & Number */}
-              <div className="relative z-10 flex justify-between items-start">
-                <div className={cn("p-3 bg-zinc-950/50 border border-zinc-800/50 backdrop-blur-sm", service.iconColor)}>
-                  <service.icon size={28} weight="duotone" />
+            return (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="group block rounded-md border border-foreground/10 bg-foreground/[0.035] p-5 transition-colors duration-300 hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-highlight/60"
+              >
+                <div className="mb-10 flex items-start justify-between gap-5">
+                  <span className="font-mono text-xs text-foreground/35">
+                    {service.id}
+                  </span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/10 text-foreground/45 transition-colors duration-300 group-hover:text-foreground">
+                    <ServiceIcon size={20} weight="light" />
+                  </span>
                 </div>
-                <span className="font-mono text-sm text-zinc-600 group-hover:text-zinc-300 transition-colors">
-                  {service.id}
-                </span>
-              </div>
 
-              {/* Bottom Row: Text content */}
-              <div className="relative z-10 mt-auto">
-                <h4 className="text-2xl font-semibold tracking-tight mb-2 group-hover:-translate-y-1 transition-transform duration-300">
+                <h3 className="text-3xl font-semibold leading-tight tracking-tighter text-foreground">
                   {service.title}
-                </h4>
-                <p className="text-zinc-400 text-sm md:text-base leading-relaxed line-clamp-2 group-hover:line-clamp-none transition-all duration-300">
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-foreground/45">
                   {service.description}
                 </p>
+
+                <span className="mt-7 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/38 transition-colors duration-300 group-hover:text-foreground/75">
+                  View service
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        id="home-services"
+        ref={sectionRef}
+        className="relative hidden border-t border-foreground/10 bg-[#05070a] text-foreground md:block"
+        style={{ height: `calc(100vh + ${scrollDistance}px)` }}
+      >
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <motion.div ref={trackRef} style={{ x }} className="flex h-full w-max">
+            <div className="relative flex h-screen w-[86vw] shrink-0 flex-col justify-between px-6 pb-12 pt-28 md:px-[7.5vw] md:pb-16 md:pt-24">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.32em] text-foreground/35">
+                  Services
+                </p>
+                <h2 className="mt-10 max-w-[680px] text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground md:text-7xl lg:text-[5.7rem]">
+                  End-to-end delivery. One studio. Zero bottlenecks, zero handoff
+                  delays.
+                </h2>
+                <div className="mt-12 flex items-center gap-3">
+                  <span className="h-1 w-1 rounded-full bg-foreground/25" />
+                  <span className="h-1 w-1 rounded-full bg-foreground/25" />
+                  <span className="h-1 w-1 rounded-full bg-foreground/25" />
+                  <span className="h-1 w-1 rounded-full bg-foreground/25" />
+                  <span className="h-1 w-1 rounded-full bg-foreground/25" />
+                  <span className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/35">
+                    Scroll to explore
+                  </span>
+                </div>
               </div>
 
-              {/* Decorative Large Background Icon */}
-              <service.icon
-                weight="fill"
-                className="absolute -bottom-8 -right-8 text-zinc-800/20 w-48 h-48 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 ease-out z-0"
-              />
+              <div className="max-w-xl text-sm leading-relaxed text-foreground/45 md:text-base">
+                Brand, product, web, mobile, and communication design under one
+                roof, moving at the speed your business demands.
+              </div>
+            </div>
 
-            </Link>
-          ))}
+            <div className="flex h-screen shrink-0">
+              {services.map((service) => {
+                const ServiceIcon = service.icon;
+                const isActive = activeService.slug === service.slug;
+
+                return (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    onMouseEnter={() => setActiveSlug(service.slug)}
+                    onFocus={() => setActiveSlug(service.slug)}
+                    className={cn(
+                      "group relative flex h-screen w-[78vw] shrink-0 flex-col justify-end overflow-hidden border-l border-foreground/10 px-8 pb-12 pt-24 transition-colors duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-highlight/60 md:w-[420px] md:px-10 md:pb-16 lg:w-[460px]",
+                      isActive
+                        ? "bg-highlight/[0.055]"
+                        : "hover:bg-foreground/[0.025]"
+                    )}
+                  >
+                    <span className="pointer-events-none absolute mt-10 left-7 select-none text-[9rem] font-light leading-none tracking-tighter text-foreground/20 transition-colors duration-500 group-hover:text-foreground/30 md:-top-12 md:left-10 md:text-[12rem] lg:text-[13.5rem]">
+                      {service.id}
+                    </span>
+
+                    <div className="absolute left-8 right-8 top-8 flex items-center justify-between md:left-10 md:right-10">
+                      <div></div>
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 text-foreground/25 transition-colors duration-500 group-hover:text-foreground/60">
+                        <ServiceIcon size={22} weight="light" />
+                      </span>
+                    </div>
+
+                    <span
+                      className={cn(
+                        "mb-9 block h-px w-full transition-colors duration-500",
+                        isActive ? "bg-highlight" : "bg-foreground/10"
+                      )}
+                    />
+                    <div className="h-[200px] flex flex-col justify-between">
+                      <h3 className="max-w-[340px] text-4xl font-semibold leading-[1.05] tracking-tighter text-foreground transition-transform duration-500 group-hover:-translate-y-1 md:text-5xl">
+                        {service.title}
+                      </h3>
+                      <p className="mt-7 max-w-[340px] text-sm leading-relaxed text-foreground/42 transition-colors duration-500 group-hover:text-foreground/60">
+                        {service.description}
+                      </p>
+                      <span className="mt-9 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-foreground/35 transition-colors duration-500 group-hover:text-foreground/75">
+                        View service
+                        <span className="transition-transform duration-500 group-hover:translate-x-1">
+                          &rarr;
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

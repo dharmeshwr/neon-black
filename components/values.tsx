@@ -1,5 +1,6 @@
-'use client'
-import { TrendUpIcon } from "@phosphor-icons/react";
+"use client";
+
+import { ArrowUpRightIcon, ChartLineUpIcon } from "@phosphor-icons/react";
 
 const stats = [
   {
@@ -8,7 +9,7 @@ const stats = [
     value: 313,
     suffix: "",
     growth: "+21% this qtr",
-    desc: "Across 14 industries"
+    desc: "Across 14 industries",
   },
   {
     id: "002",
@@ -16,7 +17,7 @@ const stats = [
     value: 97,
     suffix: "",
     growth: "+8% retention",
-    desc: "Long-term SLAs"
+    desc: "Long-term SLAs",
   },
   {
     id: "003",
@@ -24,7 +25,7 @@ const stats = [
     value: 48.4,
     suffix: "k",
     growth: "All-time high",
-    desc: "R&D Focused"
+    desc: "R&D Focused",
   },
   {
     id: "004",
@@ -32,73 +33,75 @@ const stats = [
     value: 193,
     suffix: "",
     growth: "Stable",
-    desc: "Service Relationships"
+    desc: "Service Relationships",
   },
 ];
 
 export default function StaticMetricsGridDark() {
   return (
-    <section className="py-24 bg-zinc-950 text-zinc-50 font-sans px-6 md:px-10">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative overflow-hidden border-t border-foreground/10 bg-[#10141b] px-4 py-24 text-foreground md:px-8 lg:py-32">
+      <div className="pointer-events-none absolute inset-0 opacity-45 [background-image:linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:72px_72px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-highlight/10 blur-[140px]" />
 
-        {/* Header Area */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-zinc-800 pb-8">
+      <div className="relative mx-auto w-full max-w-[1540px]">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-20">
           <div>
-            <h2 className="text-zinc-500 font-mono text-xs uppercase tracking-widest mb-4">
+            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.32em] text-foreground/35">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/10 text-highlight">
+                <ChartLineUpIcon size={18} weight="bold" />
+              </span>
               Performance Ledger
-            </h2>
-            <h3 className="text-4xl md:text-5xl tracking-tight">
+            </div>
+            <h2 className="mt-8 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tighter text-foreground md:text-7xl lg:text-[6.5rem]">
               By the numbers.
-            </h3>
+            </h2>
           </div>
-          <p className="text-zinc-400 max-w-sm text-sm mt-6 md:mt-0 leading-relaxed ">
-            A transparent look at our operational output, engineering capacity, and client success metrics.
+
+          <p className="max-w-xl text-base leading-relaxed text-foreground/48 lg:justify-self-end lg:text-right">
+            A transparent look at our operational output, engineering capacity,
+            and client success metrics.
           </p>
         </div>
 
-        {/* Uniform Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-zinc-800">
+        <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat) => (
-            <div
+            <article
               key={stat.id}
-              className="flex flex-col p-8 border-r border-b border-zinc-800 bg-zinc-950 hover:bg-zinc-900/40 transition-colors duration-300"
+              className="group relative min-h-[260px] overflow-hidden rounded-md bg-foreground/[0.045] p-5 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-1 hover:bg-foreground/[0.07] hover:ring-highlight/40 md:p-6 lg:min-h-[430px]"
             >
-              {/* Top Row: ID & Trend */}
-              <div className="flex justify-between items-start mb-16">
-                <span className="font-mono text-xs text-zinc-500">
-                  [{stat.id}]
+              <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-5 md:inset-x-6 md:top-6">
+                <span className="font-mono text-xs text-foreground/35">
                 </span>
-                <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-1 rounded-sm">
-                  <TrendUpIcon weight="bold" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-highlight/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight ring-1 ring-highlight/20">
                   {stat.growth}
-                </div>
+                  <ArrowUpRightIcon size={13} weight="bold" />
+                </span>
               </div>
 
-              {/* Bottom Row: Large Data & Context */}
-              <div className="mt-auto">
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-6xl md:text-7xl font-light tracking-tighter leading-none text-white">
+
+              <div className="flex h-full flex-col justify-end pt-28">
+
+                <div className="flex items-end gap-1">
+                  <span className="text-6xl font-semibold leading-[0.82] tracking-tighter text-foreground md:text-7xl lg:text-8xl">
                     {stat.value}
                   </span>
                   {stat.suffix && (
-                    <span className="text-2xl text-zinc-500">
+                    <span className="pb-1 text-3xl font-semibold tracking-tighter text-foreground/40">
                       {stat.suffix}
                     </span>
                   )}
                 </div>
 
-                <h4 className="text-lg font-semibold tracking-tight mb-1 text-zinc-200">
+                <h3 className="mt-8 text-2xl font-semibold leading-tight tracking-tighter text-foreground md:text-3xl">
                   {stat.label}
-                </h4>
-                <p className="text-sm text-zinc-500 leading-relaxed">
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/43">
                   {stat.desc}
                 </p>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

@@ -115,7 +115,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,700,600&display=swap"
           rel="stylesheet"
         />
         <script

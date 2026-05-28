@@ -16,7 +16,7 @@ export default function Footer() {
 
   return (
     <motion.footer
-      className="w-full text-zinc-50 font-sans py-12 overflow-hidden relative"
+      className="relative w-full overflow-hidden border-t border-zinc-900 bg-[#020203] py-12 font-sans text-zinc-50"
     >
       <div className="px-6 md:px-12 lg:px-16">
 
@@ -118,7 +118,6 @@ export default function Footer() {
         </div >
       </div >
 
-      <NeonHighway backgroundColor="#09090b" waveFrequency={0.7} translateY={10} />
     </motion.footer >
   );
 }
