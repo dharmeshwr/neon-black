@@ -39,24 +39,6 @@ const testimonials = [
     quote:
       "Security compliance was our biggest blocker. Neon Black E-Tech Private Limited handled the audit trail and data encryption requirements without us having to explain them twice.",
   },
-  {
-    id: "05",
-    company: "Shiprocket",
-    fullCompany: "Shiprocket Pvt Ltd",
-    author: "Manish Tiwari",
-    role: "Senior Product Manager",
-    quote:
-      "Fast, communicative, and thorough. The API integration they delivered connected six courier partners in under three weeks.",
-  },
-  {
-    id: "06",
-    company: "LearnVista",
-    fullCompany: "LearnVista EdTech",
-    author: "Anjali Sharma",
-    role: "Founder",
-    quote:
-      "As a first-time founder, I needed a tech partner who could explain trade-offs clearly. Neon Black E-Tech Private Limited did exactly that — and built something I'm proud to show investors.",
-  },
 ];
 
 export default function TestimonialLedger() {
@@ -117,10 +99,6 @@ export default function TestimonialLedger() {
                 </p>
               </div>
 
-              <div
-                className="hidden h-1 bg-highlight md:col-span-3 md:block"
-                style={{ opacity: 0.25 + index * 0.08 }}
-              />
             </article>
           ))}
         </div>

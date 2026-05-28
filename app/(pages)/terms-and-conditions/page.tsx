@@ -1,9 +1,31 @@
 "use client";
 
 import { FileTextIcon } from "@phosphor-icons/react";
-import { motion } from "motion/react";
+import { Easing, motion, Variants } from "motion/react";
 
-export default function TermsAndConditions() {
+const sharpEase: Easing = [0.16, 1, 0.3, 1];
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const slideUp: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: sharpEase },
+  },
+};
+
+export default function TermsAndConditionsSoft() {
   const terms = [
     {
       title: "Acceptance of Terms",
@@ -77,104 +99,104 @@ export default function TermsAndConditions() {
   ];
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-zinc-50 font-sans py-24 md:py-32 selection:bg-zinc-800 selection:text-zinc-50">
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans py-24 md:py-32 selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
+      <div className="max-w-4xl mx-auto px-6 md:px-12">
 
         {/* Header Section */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-24 md:mb-32 border-b border-zinc-800 pb-16"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="flex flex-col items-center text-center mb-24 md:mb-32"
         >
-          <div className="flex items-center gap-3 text-zinc-400 mb-8">
-            <FileTextIcon size={24} />
-            <span className="uppercase tracking-widest text-sm">Legal Document</span>
-          </div>
+          <motion.div variants={slideUp} className="mb-8">
+            <span className="inline-flex items-center gap-3 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+              <FileTextIcon size={18} weight="regular" />
+              Legal Document
+            </span>
+          </motion.div>
 
-          <h1 className="text-4xl md:text-6xl tracking-tight text-zinc-50 mb-8">
-            Terms & Conditions
-          </h1>
+          <motion.h1 variants={slideUp} className="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight text-neutral-50 mb-8 leading-[1.1]">
+            Terms & <span className="text-neutral-500">Conditions</span>
+          </motion.h1>
 
-          <div className="flex items-center gap-3 text-zinc-500">
-            <span className="w-2 h-2 rounded-full bg-emerald-500/50 animate-pulse" />
-            <span className="text-sm tracking-wide">Last Revised: March 21, 2026</span>
-          </div>
+          <motion.div variants={slideUp} className="flex items-center gap-3 bg-neutral-900/30 px-6 py-3 rounded-2xl border border-neutral-800/40 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
+            <span className="text-sm font-medium text-neutral-400">Last Revised: March 21, 2026</span>
+          </motion.div>
         </motion.div>
 
-        {/* Terms Split-Row Layout */}
-        <div className="flex flex-col">
+        {/* Terms Cards Stack Layout */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.05 }}
+          variants={staggerContainer}
+          className="flex flex-col gap-6 md:gap-8"
+        >
           {terms.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-b border-zinc-900 group"
+              variants={slideUp}
+              className="bg-neutral-900/20 border border-neutral-800/40 p-8 md:p-12 rounded-[2.5rem] flex flex-col gap-6 group hover:bg-neutral-900/40 transition-colors duration-500"
             >
-
-              {/* Left Column: Number and Title */}
-              <div className="md:col-span-4 flex flex-col gap-2">
-                <span className="font-mono text-zinc-600 text-sm">
-                  /{String(index + 1).padStart(2, '0')}
+              {/* Card Header */}
+              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-2">
+                <span className="inline-flex items-center justify-center h-10 px-4 bg-neutral-800/30 text-neutral-500 font-medium text-sm rounded-full border border-neutral-800/30 self-start md:self-auto">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-                <h2 className="text-2xl text-zinc-200 group-hover:text-zinc-50 transition-colors duration-300">
+                <h2 className="text-2xl font-medium text-neutral-100 group-hover:text-white transition-colors">
                   {item.title}
                 </h2>
               </div>
 
-              {/* Right Column: Content */}
-              <div className="md:col-span-8">
-                <div className="text-lg text-zinc-400 leading-relaxed">
-
-                  {item.isTable ? (
-                    <div className="flex flex-col w-full mt-2">
-                      {/* Table Header */}
-                      <div className="grid grid-cols-12 gap-4 pb-4 border-b border-zinc-800 text-xs uppercase tracking-widest text-zinc-500">
-                        <div className="col-span-12 sm:col-span-5">Milestone</div>
-                        <div className="col-span-12 sm:col-span-3 hidden sm:block">Timeframe</div>
-                        <div className="col-span-12 sm:col-span-4 hidden sm:block">Notes</div>
-                      </div>
-
-                      {/* Table Body */}
-                      <div className="flex flex-col">
-                        {[
-                          { mile: "Wireframes & Mood-board", date: "T + 7 days", note: "Review & Approve" },
-                          { mile: "UI Mock-ups (All Pages)", date: "T + 14 days", note: "Two Rounds of Revision" },
-                          { mile: "Dev Site on Staging URL", date: "T + 28 days", note: "Content & Images Populated" },
-                          { mile: "UAT & Bug-fix", date: "T + 35 days", note: "Final Testing & Fixes" },
-                          { mile: "Go-Live", date: "T + 40 days", note: "DNS Cut-over to Production" }
-                        ].map((row, i) => (
-                          <div key={i} className="grid grid-cols-12 gap-2 sm:gap-4 py-6 border-b border-zinc-900/50 hover:bg-zinc-900/30 transition-colors text-base">
-                            <div className="col-span-12 sm:col-span-5 text-zinc-200">{row.mile}</div>
-                            <div className="col-span-12 sm:col-span-3 font-mono text-sm text-zinc-500 sm:pt-1">{row.date}</div>
-                            <div className="col-span-12 sm:col-span-4 text-zinc-400">{row.note}</div>
-                          </div>
-                        ))}
-                      </div>
+              {/* Card Content */}
+              <div className="text-neutral-400 font-light leading-relaxed text-lg">
+                {item.isTable ? (
+                  <div className="flex flex-col mt-4 gap-3">
+                    {/* Soft Table Header (Desktop Only) */}
+                    <div className="hidden md:grid grid-cols-12 gap-6 px-6 text-sm font-medium text-neutral-500 pb-2">
+                      <div className="col-span-5">Milestone</div>
+                      <div className="col-span-3">Timeframe</div>
+                      <div className="col-span-4">Notes</div>
                     </div>
-                  ) : Array.isArray(item.content) ? (
-                    <div className="flex flex-col gap-4">
-                      {item.content.map((line, i) => (
-                        <div key={i} className="flex gap-4">
-                          <span className="text-zinc-700 select-none">—</span>
-                          <span className="text-zinc-300">{line}</span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-zinc-300">{item.content}</p>
-                  )}
 
-                </div>
+                    {/* Soft Table Rows */}
+                    {[
+                      { mile: "Wireframes & Mood-board", date: "T + 7 days", note: "Review & Approve" },
+                      { mile: "UI Mock-ups (All Pages)", date: "T + 14 days", note: "Two Rounds of Revision" },
+                      { mile: "Dev Site on Staging URL", date: "T + 28 days", note: "Content & Images Populated" },
+                      { mile: "UAT & Bug-fix", date: "T + 35 days", note: "Final Testing & Fixes" },
+                      { mile: "Go-Live", date: "T + 40 days", note: "DNS Cut-over to Production" }
+                    ].map((row, i) => (
+                      <div
+                        key={i}
+                        className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 p-5 md:px-6 md:py-5 bg-neutral-800/20 rounded-2xl border border-neutral-800/30 items-center hover:bg-neutral-800/40 transition-colors"
+                      >
+                        <div className="md:col-span-5 text-neutral-200 font-medium">{row.mile}</div>
+                        <div className="md:col-span-3 text-neutral-400 font-mono text-sm">{row.date}</div>
+                        <div className="md:col-span-4 text-neutral-500 text-sm md:text-base">{row.note}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : Array.isArray(item.content) ? (
+                  <div className="flex flex-col gap-5">
+                    {item.content.map((line, i) => (
+                      <div key={i} className="flex gap-4">
+                        <div className="mt-2.5 w-1.5 h-1.5 rounded-full bg-neutral-700 flex-shrink-0" />
+                        <span className="text-neutral-300">{line}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-neutral-300">{item.content}</p>
+                )}
               </div>
-
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
-    </section>
+    </div>
   );
 }

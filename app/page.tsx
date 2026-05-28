@@ -19,7 +19,7 @@ export default function Home() {
           intensity={360}
           theme={'ocean'}
           shape={'circle'}
-          scale={0.9}
+          scale={0.8}
           offsetX={0}
           offsetY={0}
           transparent={false}

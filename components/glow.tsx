@@ -324,7 +324,7 @@ const AuraRing = ({
     const render = (now: number) => {
       const displayWidth = canvas.clientWidth;
       const displayHeight = canvas.clientHeight;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = 1;
 
       if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
         canvas.width = displayWidth * dpr;

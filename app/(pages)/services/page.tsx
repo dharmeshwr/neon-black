@@ -26,35 +26,37 @@ import { Easing, motion, Variants } from 'motion/react';
 
 const sharpEase: Easing = [0.16, 1, 0.3, 1];
 
-const containerVariants: Variants = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.15,
       delayChildren: 0.1,
     },
   },
 };
 
-const rowVariants: Variants = {
-  hidden: { opacity: 0, x: -20 },
+const slideUp: Variants = {
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
-    x: 0,
-    transition: { duration: 0.6, ease: sharpEase }
+    y: 0,
+    transition: { duration: 0.7, ease: sharpEase }
   },
 };
 
-const fadeVariants: Variants = {
-  hidden: { opacity: 0 },
+const bentoItem: Variants = {
+  hidden: { opacity: 0, scale: 0.98, filter: "blur(4px)" },
   visible: {
     opacity: 1,
-    transition: { duration: 0.8, ease: sharpEase }
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.6, ease: sharpEase }
   }
 };
 
-export default function ServicesDark() {
+export default function ServicesDarkSoft() {
   const services: { slug: string; title: string; description: string; icon: Icon; subtext: string; isCompliance?: boolean; warningText?: string }[] = [
     {
       slug: "software-development",
@@ -110,7 +112,9 @@ export default function ServicesDark() {
       title: "Cybersecurity",
       description: "Rigorous protection for your digital assets. We combine automated testing suites with zero-trust security principles to ensure resilience against threats and bugs.",
       icon: ShieldCheckIcon,
-      subtext: "Full-spectrum load testing and vulnerability audits."
+      subtext: "Full-spectrum load testing and vulnerability audits.",
+      isCompliance: true,
+      warningText: "Requires strict non-disclosure and infrastructure access clearance."
     },
     {
       slug: "ux-product-design",
@@ -129,131 +133,137 @@ export default function ServicesDark() {
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-50 font-sans selection:bg-zinc-800 selection:text-zinc-50">
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
 
-      {/* 1. HERO: Stark, Asymmetrical, Thin Typography */}
-      <section className="pt-32 pb-16 px-6 md:px-12 border-b border-zinc-900">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-          className="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
-        >
-          <motion.div variants={fadeVariants} className="lg:col-span-8">
-            <h1 className="text-6xl md:text-8xl lg:text-[9rem] uppercase tracking-tight leading-[0.85] text-zinc-50">
-              Technical <br />
-              <span className="text-zinc-600">Excellence.</span>
-            </h1>
-          </motion.div>
-
-          <motion.div variants={fadeVariants} className="lg:col-span-4 pb-4">
-            <p className="text-lg text-zinc-400 font-light leading-relaxed border-t border-zinc-900 pt-6">
-              We engineer the digital foundations of modern enterprise. From initial architecture to final deployment, our solutions are built for global scale, absolute security, and speed.
-            </p>
-          </motion.div>
+      {/* 1. HERO: Centered, Soft, Elegant */}
+      <motion.section
+        initial="hidden"
+        animate="visible"
+        variants={staggerContainer}
+        className="pt-40 pb-24 px-6 md:px-12 max-w-4xl mx-auto flex flex-col items-center text-center"
+      >
+        <motion.div variants={slideUp} className="mb-10">
+          <span className="inline-flex items-center gap-2 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+            Our Capabilities
+          </span>
         </motion.div>
-      </section>
 
-      {/* 2. SERVICES LEDGER: Strict Grid, No Heavy Fonts */}
-      <section className="border-b border-zinc-900">
-        <div className="flex flex-col">
+        <motion.h1 variants={slideUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-8 text-neutral-50">
+          Technical <br />
+          <span className="text-highlight">Excellence.</span>
+        </motion.h1>
+
+        <motion.p variants={slideUp} className="text-neutral-400 text-lg md:text-2xl max-w-2xl font-light leading-relaxed">
+          We engineer the digital foundations of modern enterprise. From initial architecture to final deployment, our solutions are built for global scale, absolute security, and speed.
+        </motion.p>
+      </motion.section>
+
+      {/* 2. SERVICES GRID: Soft Floating Cards replacing the Ledger */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={staggerContainer}
+        className="px-6 md:px-12 pb-32 max-w-7xl mx-auto"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {services.map((service, index) => (
-            <a
-              key={index}
-              href={`/services/${service.slug}`}
-              className="group grid grid-cols-1 md:grid-cols-12 border-b border-zinc-900 last:border-none hover:bg-zinc-900/30 transition-colors duration-300"
-            >
-              {/* Meta Column */}
-              <div className="md:col-span-3 p-6 md:p-12 border-b md:border-b-0 md:border-r border-zinc-900 flex flex-row md:flex-col justify-between items-start">
-                <span className="text-sm font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <service.icon
-                  size={32}
-                  weight="light"
-                  className="text-zinc-700 group-hover:text-zinc-300 transition-colors"
-                />
-              </div>
-
-              {/* Content Column */}
-              <div className="md:col-span-9 p-6 md:p-12 flex flex-col justify-center">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-
-                  <div>
-                    <h3 className="text-3xl md:text-4xl font-light tracking-tight mb-6 group-hover:text-white transition-colors">
-                      {service.title}
-                    </h3>
-                    {service.subtext && (
-                      <span className="inline-block px-3 py-1 border border-zinc-800 text-xs font-mono text-zinc-500 uppercase tracking-wider">
-                        {service.subtext}
-                      </span>
-                    )}
+            <motion.div variants={bentoItem} key={index} className="h-full">
+              <Link
+                href={`/services/${service.slug}`}
+                className="group flex flex-col h-full bg-neutral-900/20 border border-neutral-800/40 p-8 md:p-10 rounded-[2rem] hover:bg-neutral-900/40 hover:border-neutral-700/50 transition-all duration-500"
+              >
+                <div className="flex justify-between items-start mb-8">
+                  <div className="p-4 bg-neutral-800/30 rounded-2xl group-hover:bg-neutral-800/60 transition-colors">
+                    <service.icon size={28} weight="light" className="text-neutral-400 group-hover:text-neutral-200 transition-colors" />
                   </div>
+                  <span className="text-neutral-600 font-medium text-sm px-4 py-1.5 bg-neutral-900/50 rounded-full border border-neutral-800/30">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
 
-                  <div className="flex flex-col gap-6">
-                    <p className="text-zinc-400 font-light leading-relaxed text-lg">
-                      {service.description}
+                <div className="flex flex-col flex-grow">
+                  <h3 className="text-2xl md:text-3xl font-medium text-neutral-200 mb-3 group-hover:text-neutral-50 transition-colors tracking-tight">
+                    {service.title}
+                  </h3>
+
+                  {service.subtext && (
+                    <p className="text-sm font-medium text-neutral-500 mb-6">
+                      {service.subtext}
                     </p>
+                  )}
 
-                    {/* Compliance/Warning Block */}
+                  <p className="text-neutral-400 font-light leading-relaxed mb-8">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-auto flex flex-col gap-6">
                     {service.isCompliance && (
-                      <div className="bg-zinc-900/50 border border-zinc-800 p-4 flex gap-4 items-start">
-                        <WarningIcon size={20} className="text-zinc-500 shrink-0 mt-0.5" />
-                        <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest leading-relaxed">
+                      <div className="bg-neutral-900/50 border border-neutral-800/50 p-4 rounded-xl flex gap-3 items-start backdrop-blur-sm">
+                        <WarningIcon size={18} weight="regular" className="text-neutral-500 shrink-0 mt-0.5" />
+                        <p className="text-sm text-neutral-400 font-light leading-relaxed">
                           {service.warningText}
                         </p>
                       </div>
                     )}
 
-                    <span className="self-start flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors">
-                      View details
-                      <ArrowRightIcon size={12} className="group-hover:translate-x-1 transition-transform" />
+                    <span className="flex items-center gap-2 text-sm font-medium text-neutral-500 group-hover:text-neutral-300 transition-colors">
+                      Explore service
+                      <ArrowRightIcon size={14} className="group-hover:translate-x-1 transition-transform" />
                     </span>
                   </div>
-
                 </div>
-              </div>
-            </a>
+              </Link>
+            </motion.div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      <ProjectRequestForm />
+      {/* 3. INJECTED FORM */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={staggerContainer}
+        className="my-10 "
+      >
+        <motion.div variants={slideUp}>
+          <ProjectRequestForm />
+        </motion.div>
+      </motion.section>
 
-      {/* 3. CTA: Brutalist Block */}
-      <section className="px-6 md:px-12 py-32 bg-zinc-950">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeVariants}
-          className="max-w-screen-2xl mx-auto border border-zinc-900 p-8 md:p-16 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12"
-        >
-          <div>
-            <span className="block text-sm font-mono uppercase tracking-widest text-zinc-500 mb-8">
-              Initiate Project
-            </span>
-            <h2 className="text-4xl md:text-6xl font-light uppercase tracking-tight leading-[1.1] max-w-3xl">
-              Transform your vision into <span className="text-zinc-600">deployed reality.</span>
-            </h2>
-          </div>
+      {/* 4. CTA: Premium Glass Card replacing the Brutalist Block */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerContainer}
+        className="px-6 md:px-12 pb-40 max-w-5xl mx-auto"
+      >
+        <motion.div variants={slideUp} className="bg-gradient-to-b from-neutral-900/50 to-transparent border border-neutral-800/40 rounded-[3rem] p-12 md:p-24 flex flex-col items-center text-center backdrop-blur-sm">
+          <span className="px-5 py-2 rounded-full border border-neutral-800/50 bg-neutral-900/50 text-neutral-400 text-sm font-medium mb-10 shadow-sm">
+            Initiate Project
+          </span>
 
-          <div className="flex flex-col items-start lg:items-end gap-12">
-            <button className="group flex items-center gap-4 border border-zinc-700 px-8 py-4 text-sm font-medium uppercase tracking-widest hover:bg-zinc-50 hover:text-zinc-950 transition-all duration-300">
-              Consult Engineers
-              <ArrowRightIcon size={16} weight="light" className="group-hover:translate-x-1 transition-transform" />
-            </button>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-neutral-200 tracking-tight leading-[1.15] mb-12 max-w-3xl">
+            Transform your vision into <br className="hidden md:block" />
+            <span className="text-neutral-500">deployed reality.</span>
+          </h2>
 
-            <div className="flex gap-4 border-t border-zinc-900 pt-6">
-              {[FacebookLogoIcon, TwitterLogoIcon, InstagramLogoIcon, LinkedinLogoIcon].map((Icon, i) => (
-                <a key={i} href="#" className="text-zinc-600 hover:text-zinc-50 transition-colors duration-300">
-                  <Icon size={24} weight="light" />
-                </a>
-              ))}
-            </div>
+          <button className="group px-8 py-4 bg-neutral-100 text-neutral-950 font-medium rounded-full hover:bg-white transition-all duration-300 flex items-center gap-3 mb-16 shadow-lg shadow-neutral-100/10 hover:shadow-neutral-100/20">
+            Consult Engineers
+            <ArrowRightIcon size={18} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+
+          <div className="flex gap-4">
+            {[FacebookLogoIcon, TwitterLogoIcon, InstagramLogoIcon, LinkedinLogoIcon].map((SocialIcon, i) => (
+              <a key={i} href="#" className="text-neutral-400 hover:text-neutral-100 transition-colors bg-neutral-900/80 p-3.5 rounded-full border border-neutral-800/60 hover:border-neutral-600 shadow-sm">
+                <SocialIcon size={20} weight="regular" />
+              </a>
+            ))}
           </div>
         </motion.div>
-      </section>
+      </motion.section>
 
     </div>
   );

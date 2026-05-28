@@ -54,151 +54,166 @@ const bentoItem: Variants = {
   }
 };
 
-export default function AboutDark() {
+export default function AboutDarkSoft() {
   const features = [
     {
       title: "Domain Expertise",
       desc: "Deep hands-on experience across diverse sectors crafting tailored digital solutions.",
       icon: BrainIcon,
-      colSpan: "md:col-span-2"
     },
     {
       title: "Efficient Delivery",
       desc: "Agile processes ensuring on-time delivery without compromising performance.",
       icon: LightningIcon,
-      colSpan: "md:col-span-1"
     },
     {
       title: "Security Core",
       desc: "Products secured by design—protecting data, users, and systems from day one.",
       icon: ShieldCheckIcon,
-      colSpan: "md:col-span-1"
     },
     {
       title: "Transparent Comms",
       desc: "Clear updates, honest feedback, and no hidden surprises at every stage.",
       icon: ChatCircleTextIcon,
-      colSpan: "md:col-span-2"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-50 font-sans selection:bg-zinc-800 selection:text-zinc-50">
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
+
+      {/* 1. HERO: Centered, flowing, soft focal point */}
       <motion.section
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={staggerContainer}
-        className="pt-32 px-6 md:px-12 border-b border-zinc-900 pb-16"
+        className="pt-40 pb-32 px-6 md:px-12 max-w-5xl mx-auto flex flex-col items-center text-center"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div variants={slideRight} className="lg:col-span-9">
-            <span className="inline-flex items-center gap-2 mb-8 px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-xs font-mono uppercase tracking-widest text-zinc-400">
-              <div className="w-2 h-2 rounded-full bg-zinc-50 animate-pulse" />
-              Neon Black E-Tech Private Limited
-            </span>
-            <h1 className="text-6xl md:text-8xl lg:text-[9rem] uppercase tracking-tighter leading-[0.85]">
-              Engineer <br />
-              <span className="text-zinc-500">Success.</span>
-            </h1>
-          </motion.div>
-
-          <motion.div variants={slideRight} className="lg:col-span-3 flex flex-col justify-end gap-8 pb-4">
-            <p className="text-zinc-400 text-lg border-l-2 border-zinc-800 pl-4">
-              Mathematical precision combined with creative consultancy.
-            </p>
-            <div className="bg-zinc-900 p-6 border border-zinc-800">
-              <span className="block text-7xl tracking-tighter mb-2">04</span>
-              <span className="text-xs font-mono uppercase text-zinc-500 tracking-widest">Years of Excellence</span>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* 2. MISSION & VISION: Massive Side-by-Side Typography */}
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={staggerContainer}
-        className="py-24 px-6 md:px-12 border-b border-zinc-900"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-zinc-900">
-          <motion.div variants={slideUp} className="md:pr-16 pb-16 md:pb-0">
-            <TargetIcon size={48} weight="fill" className="text-zinc-700 mb-8" />
-            <h3 className="text-4xl mb-6">Empower & Escalate</h3>
-            <p className="text-zinc-400 text-xl leading-relaxed">
-              To empower businesses with secure, scalable, and future-ready IT solutions. Our mission is rooted in excellence, driving growth from startups to enterprise giants through continuous innovation.
-            </p>
-          </motion.div>
-
-          <motion.div variants={slideUp} className="md:pl-16 pt-16 md:pt-0">
-            <EyeIcon size={48} weight="fill" className="text-zinc-700 mb-8" />
-            <h3 className="text-4xl mb-6">Strategy Driven</h3>
-            <p className="text-zinc-400 text-xl leading-relaxed">
-              To be the trusted technology partner that makes high-end innovation accessible. We aim to enhance performance and customer experiences through strategy-driven architecture.
-            </p>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={staggerContainer}
-        className="py-24 px-6 md:px-12 bg-zinc-950"
-      >
-        <motion.div variants={slideUp} className="mb-16">
-          <h2 className="text-5xl uppercase tracking-tighter">The Principles</h2>
+        <motion.div variants={slideUp} className="mb-10">
+          <span className="inline-flex items-center gap-3 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+            <div className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
+            Neon Black E-Tech Private Limited
+          </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[250px]">
+        <motion.h1 variants={slideUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-8 text-neutral-50">
+          Engineer <span className="text-highlight">Success.</span>
+        </motion.h1>
+
+        <motion.p variants={slideUp} className="text-neutral-400 text-xl md:text-2xl max-w-2xl font-light mb-14 leading-relaxed">
+          Mathematical precision combined with creative consultancy.
+        </motion.p>
+
+        <motion.div variants={slideUp} className="flex items-center gap-5 bg-neutral-900/30 p-5 rounded-[2rem] border border-neutral-800/40 backdrop-blur-sm">
+          <span className="block text-5xl font-light text-neutral-200">04</span>
+          <div className="h-10 w-px bg-neutral-800"></div>
+          <span className="text-sm font-medium text-neutral-500 text-left leading-snug">
+            Years of <br /> Excellence
+          </span>
+        </motion.div>
+      </motion.section>
+
+      {/* 2. MISSION & VISION: Asymmetric staggered floating cards */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerContainer}
+        className="py-24 px-6 md:px-12 max-w-6xl mx-auto flex flex-col gap-12"
+      >
+        <motion.div variants={slideRight} className="w-full md:w-[70%] bg-neutral-900/40 border border-neutral-800/50 rounded-[2.5rem] p-10 md:p-16 backdrop-blur-md self-start">
+          <div className="flex items-center gap-6 mb-8">
+            <div className="p-4 bg-neutral-800/50 rounded-2xl text-neutral-300">
+              <TargetIcon size={32} weight="regular" />
+            </div>
+            <h3 className="text-3xl md:text-4xl font-medium text-neutral-100">Empower & Escalate</h3>
+          </div>
+          <p className="text-neutral-400 text-lg md:text-xl leading-relaxed font-light">
+            To empower businesses with secure, scalable, and future-ready IT solutions. Our mission is rooted in excellence, driving growth from startups to enterprise giants through continuous innovation.
+          </p>
+        </motion.div>
+
+        <motion.div variants={slideUp} className="w-full md:w-[70%] bg-neutral-900/40 border border-neutral-800/50 rounded-[2.5rem] p-10 md:p-16 backdrop-blur-md self-end flex flex-col md:items-end md:text-right">
+          <div className="flex flex-row-reverse md:flex-row items-center gap-6 mb-8 w-full justify-end">
+            <h3 className="text-3xl md:text-4xl font-medium text-neutral-100">Strategy Driven</h3>
+            <div className="p-4 bg-neutral-800/50 rounded-2xl text-neutral-300">
+              <EyeIcon size={32} weight="regular" />
+            </div>
+          </div>
+          <p className="text-neutral-400 text-lg md:text-xl leading-relaxed font-light">
+            To be the trusted technology partner that makes high-end innovation accessible. We aim to enhance performance and customer experiences through strategy-driven architecture.
+          </p>
+        </motion.div>
+      </motion.section>
+
+      {/* 3. PRINCIPLES: Symmetrical elegant 2x2 grid */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerContainer}
+        className="py-32 px-6 md:px-12 max-w-7xl mx-auto"
+      >
+        <motion.div variants={slideUp} className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-neutral-100">The Principles</h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {features.map((feat, i) => (
             <motion.div
               variants={bentoItem}
               key={i}
-              className={`bg-zinc-900/50 border border-zinc-800 p-8 flex flex-col justify-between hover:bg-zinc-900 transition-colors group ${feat.colSpan}`}
+              className="bg-neutral-900/20 border border-neutral-800/40 p-10 rounded-[2rem] flex flex-col gap-8 hover:bg-neutral-900/40 transition-all duration-500 group"
             >
-              <div className="flex justify-between items-start">
-                <feat.icon size={32} weight="duotone" className="text-zinc-400 group-hover:text-zinc-50 transition-colors" />
-                <span className="text-zinc-700 font-mono text-sm">0{i + 1}</span>
+              <div className="flex justify-between items-center w-full">
+                <div className="p-3 bg-neutral-800/30 rounded-xl group-hover:bg-neutral-800/60 transition-colors">
+                  <feat.icon size={28} weight="light" className="text-neutral-400 group-hover:text-neutral-200 transition-colors" />
+                </div>
+                <span className="text-neutral-600 font-medium text-sm px-3 py-1 bg-neutral-900/50 rounded-full border border-neutral-800/30">
+                  0{i + 1}
+                </span>
               </div>
               <div>
-                <h4 className="text-2xl mb-3">{feat.title}</h4>
-                <p className="text-zinc-400">{feat.desc}</p>
+                <h4 className="text-2xl font-medium mb-3 text-neutral-200 group-hover:text-neutral-50 transition-colors">{feat.title}</h4>
+                <p className="text-neutral-400 font-light leading-relaxed">{feat.desc}</p>
               </div>
             </motion.div>
           ))}
         </div>
       </motion.section>
 
+      {/* 4. FOUNDER QUOTE: Centered elegant card */}
       <motion.section
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.4 }}
         variants={staggerContainer}
-        className="px-6 md:px-12 py-32"
+        className="px-6 md:px-12 pb-40 max-w-5xl mx-auto"
       >
-        <div className="bg-zinc-900 border border-zinc-800 p-8 md:p-16 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-          <motion.div variants={slideRight} className="md:col-span-8">
-            <h3 className="text-3xl md:text-5xl font-medium leading-tight mb-8">
-              "We established Neon Black E-Tech Private Limited to bring enterprise-grade reliability to the agile world. We operate not just as developers, but as growth partners committed to long-term digital maturity."
-            </h3>
-          </motion.div>
+        <motion.div variants={slideUp} className="bg-gradient-to-b from-neutral-900/50 to-transparent border border-neutral-800/40 rounded-[3rem] p-10 md:p-24 text-center backdrop-blur-sm">
+          <h3 className="text-2xl md:text-4xl font-light leading-relaxed text-neutral-300 mb-16">
+            "We established Neon Black E-Tech Private Limited to bring enterprise-grade reliability to the agile world. We operate not just as developers, but as growth partners committed to long-term digital maturity."
+          </h3>
 
-          <motion.div variants={slideRight} className="md:col-span-4 md:border-l md:border-zinc-800 md:pl-12 flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-8">
             <div>
-              <p className="text-2xl text-zinc-50">XYZ</p>
-              <p className="text-zinc-500 font-mono text-sm mt-1 uppercase">Founder</p>
+              <p className="text-xl font-medium text-neutral-200">XYZ</p>
+              <p className="text-neutral-500 text-sm mt-1">Founder</p>
             </div>
-            <div className="flex gap-4 text-zinc-500">
-              <a href="https://linkedin.com" className="hover:text-zinc-50 transition-colors bg-zinc-950 p-3 rounded-sm border border-zinc-800 hover:border-zinc-600"><LinkedinLogoIcon size={20} weight="fill" /></a>
-              <a href="https://x.com" className="hover:text-zinc-50 transition-colors bg-zinc-950 p-3 rounded-sm border border-zinc-800 hover:border-zinc-600"><TwitterLogoIcon size={20} weight="fill" /></a>
-              <a href="https://instagram.com" className="hover:text-zinc-50 transition-colors bg-zinc-950 p-3 rounded-sm border border-zinc-800 hover:border-zinc-600"><InstagramLogoIcon size={20} weight="fill" /></a>
+
+            <div className="flex gap-4">
+              <a href="https://linkedin.com" className="text-neutral-400 hover:text-neutral-100 transition-colors bg-neutral-900/80 p-3.5 rounded-full border border-neutral-800/60 hover:border-neutral-600 shadow-sm">
+                <LinkedinLogoIcon size={20} weight="regular" />
+              </a>
+              <a href="https://x.com" className="text-neutral-400 hover:text-neutral-100 transition-colors bg-neutral-900/80 p-3.5 rounded-full border border-neutral-800/60 hover:border-neutral-600 shadow-sm">
+                <TwitterLogoIcon size={20} weight="regular" />
+              </a>
+              <a href="https://instagram.com" className="text-neutral-400 hover:text-neutral-100 transition-colors bg-neutral-900/80 p-3.5 rounded-full border border-neutral-800/60 hover:border-neutral-600 shadow-sm">
+                <InstagramLogoIcon size={20} weight="regular" />
+              </a>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </motion.section>
 
     </div>

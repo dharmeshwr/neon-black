@@ -1,9 +1,31 @@
 "use client";
 
 import { ShieldWarningIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
-import { motion } from "motion/react";
+import { Easing, motion, Variants } from "motion/react";
 
-export default function RefundPolicy() {
+const sharpEase: Easing = [0.16, 1, 0.3, 1];
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const slideUp: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: sharpEase },
+  },
+};
+
+export default function RefundPolicySoft() {
   const policies = [
     {
       title: "Professional Services",
@@ -55,82 +77,87 @@ export default function RefundPolicy() {
   ];
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-zinc-50 font-sans py-24 md:py-32 selection:bg-zinc-800 selection:text-zinc-50">
+    <section className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans py-24 md:py-32 selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 md:px-12">
 
         {/* Header Section */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-24 md:mb-32 border-b border-zinc-800 pb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+          className="mb-20 flex flex-col items-center text-center"
         >
-          <div className="flex items-center gap-3 text-zinc-400 mb-8">
-            <ShieldWarningIcon size={24} />
-            <span className="uppercase tracking-widest text-sm">Service Protocol</span>
-          </div>
+          <motion.div variants={slideUp} className="mb-8">
+            <span className="inline-flex items-center gap-3 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+              <ShieldWarningIcon size={18} weight="regular" className="text-neutral-300" />
+              Service Protocol
+            </span>
+          </motion.div>
 
-          <h1 className="text-4xl md:text-6xl tracking-tight text-zinc-50 mb-6">
-            Refund & Cancellation
-          </h1>
+          <motion.h1 variants={slideUp} className="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight text-neutral-50 mb-8 leading-[1.1]">
+            Refund & <br className="md:hidden" /> Cancellation
+          </motion.h1>
 
-          <p className="max-w-2xl text-xl text-zinc-400 leading-relaxed">
+          <motion.p variants={slideUp} className="max-w-2xl text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
             Since we provide custom IT solutions, our policy protects the intellectual effort and resources allocated to your project.
-          </p>
+          </motion.p>
         </motion.div>
 
-        {/* Policies Split-Row Layout */}
-        <div className="flex flex-col">
+        {/* Policies Stack */}
+        <div className="flex flex-col gap-6 md:gap-8">
           {policies.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-b border-zinc-900 group"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={staggerContainer}
+              className="bg-neutral-900/20 border border-neutral-800/40 rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-16 hover:bg-neutral-900/40 transition-all duration-500 group backdrop-blur-sm"
             >
 
               {/* Left Column: Number and Title */}
-              <div className="md:col-span-4 flex flex-col gap-2">
-                <span className="font-mono text-zinc-600 text-sm">
-                  /{String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-2xl text-zinc-200 group-hover:text-zinc-50 transition-colors duration-300">
+              <motion.div variants={slideUp} className="md:w-1/3 flex flex-col gap-5">
+                <div className="flex items-center">
+                  <span className="text-neutral-500 font-medium text-sm px-4 py-1 bg-neutral-900/60 rounded-full border border-neutral-800/40">
+                    0{index + 1}
+                  </span>
+                </div>
+                <h2 className="text-2xl md:text-3xl font-medium text-neutral-200 group-hover:text-neutral-50 transition-colors duration-300 leading-tight">
                   {item.title}
                 </h2>
-              </div>
+              </motion.div>
 
               {/* Right Column: Content */}
-              <div className="md:col-span-8">
-                <div className="text-lg text-zinc-400 leading-relaxed">
+              <motion.div variants={slideUp} className="md:w-2/3 flex flex-col justify-center">
+                <div className="text-lg font-light text-neutral-400 leading-relaxed">
                   {Array.isArray(item.content) ? (
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-5">
                       {item.content.map((line, i) => (
-                        <div key={i} className="flex gap-4">
-                          <span className="text-zinc-700 select-none">—</span>
-                          <span className="text-zinc-300">{line}</span>
+                        <div key={i} className="flex gap-4 items-start">
+                          <div className="mt-2.5 w-1.5 h-1.5 rounded-full bg-neutral-600 shrink-0 group-hover:bg-neutral-400 transition-colors" />
+                          <span className="text-neutral-300">{line}</span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-zinc-300">{item.content}</p>
+                    <p className="text-neutral-300">{item.content}</p>
                   )}
 
                   {/* Email Link */}
                   {item.email && (
-                    <div className="mt-8">
+                    <div className="mt-10">
                       <a
                         href={`mailto:${item.email}`}
-                        className="inline-flex items-center gap-3 text-zinc-50 border-b border-zinc-700 pb-1 hover:border-zinc-300 transition-colors duration-300"
+                        className="inline-flex items-center gap-3 px-6 py-3 bg-neutral-800/40 text-neutral-200 rounded-full border border-neutral-700/50 hover:bg-neutral-800 hover:text-neutral-50 hover:border-neutral-600 transition-all duration-300 shadow-sm"
                       >
-                        <EnvelopeSimpleIcon size={20} />
-                        <span>{item.email}</span>
+                        <EnvelopeSimpleIcon size={20} weight="light" />
+                        <span className="text-sm font-medium tracking-wide">{item.email}</span>
                       </a>
                     </div>
                   )}
                 </div>
-              </div>
+              </motion.div>
 
             </motion.div>
           ))}

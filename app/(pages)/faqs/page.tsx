@@ -2,10 +2,33 @@
 
 import { useState } from "react";
 import { QuestionIcon, ArrowRightIcon, CaretDownIcon } from "@phosphor-icons/react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, Variants, Easing } from "motion/react";
 import { cn } from "@/lib/utils";
 
-export default function FAQ() {
+const softEase: Easing = [0.16, 1, 0.3, 1];
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const slideUpItem: Variants = {
+  hidden: { opacity: 0, y: 30, filter: "blur(4px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.8, ease: softEase }
+  }
+};
+
+export default function FAQSoft() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFAQ = (index: number) => {
@@ -52,125 +75,132 @@ export default function FAQ() {
   ];
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-zinc-50 font-sans py-24 md:py-32 selection:bg-zinc-800 selection:text-zinc-50">
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
+    <section className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans py-24 md:py-32 selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
+      <div className="max-w-4xl mx-auto px-6 md:px-12 flex flex-col items-center">
 
-        {/* Header Section */}
+        {/* Soft Centered Header */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-24 md:mb-32 border-b border-zinc-800 pb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          variants={staggerContainer}
+          className="mb-20 flex flex-col items-center text-center w-full"
         >
-          <div className="flex items-center gap-3 text-zinc-400 mb-8">
-            <QuestionIcon size={24} />
-            <span className="uppercase tracking-widest text-sm">Knowledge Base</span>
-          </div>
+          <motion.div variants={slideUpItem} className="mb-8">
+            <span className="inline-flex items-center gap-3 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+              <QuestionIcon size={18} weight="regular" />
+              Knowledge Base
+            </span>
+          </motion.div>
 
-          <h1 className="text-4xl md:text-6xl tracking-tight text-zinc-50 mb-6">
+          <motion.h1 variants={slideUpItem} className="text-4xl md:text-6xl font-medium tracking-tight text-neutral-100 mb-6 leading-tight">
             Common Queries
-          </h1>
+          </motion.h1>
 
-          <p className="max-w-2xl text-xl text-zinc-400 leading-relaxed">
+          <motion.p variants={slideUpItem} className="max-w-xl text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
             Clear answers regarding our processes, timelines, and technical capabilities.
-          </p>
+          </motion.p>
         </motion.div>
 
-        {/* FAQ Split-Row Layout */}
-        <div className="flex flex-col">
+        {/* Stacked Floating FAQ Cards */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="w-full flex flex-col gap-4"
+        >
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 border-b border-zinc-900 group"
+                variants={slideUpItem}
+                className={cn(
+                  "border rounded-[2rem] backdrop-blur-md transition-all duration-500 ease-out overflow-hidden group",
+                  isOpen
+                    ? "bg-neutral-900/60 border-neutral-700/50 shadow-lg shadow-black/20"
+                    : "bg-neutral-900/20 border-neutral-800/40 hover:bg-neutral-900/40 hover:border-neutral-700/40"
+                )}
               >
-
-                {/* Left Column: Number and Category */}
-                <div className="md:col-span-4 flex flex-col gap-2">
-                  <span className="font-mono text-zinc-600 text-sm">
-                    /{item.id}
-                  </span>
-                  <span className="text-zinc-500 uppercase tracking-widest text-xs mt-2 hidden md:block">
-                    {item.category}
-                  </span>
-                </div>
-
-                {/* Right Column: Question and Answer */}
-                <div className="md:col-span-8">
-                  <button
-                    onClick={() => toggleFAQ(index)}
-                    className="w-full flex items-start justify-between text-left cursor-pointer outline-none group-hover:text-zinc-300 transition-colors duration-300"
-                  >
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="w-full text-left px-6 py-6 md:px-8 md:py-8 flex items-center justify-between gap-6 cursor-pointer outline-none"
+                >
+                  <div className="flex items-center gap-5 md:gap-8 flex-1">
+                    <span className={cn(
+                      "flex-shrink-0 text-sm font-medium px-4 py-1.5 rounded-full border transition-colors duration-500",
+                      isOpen ? "bg-neutral-800/80 border-neutral-600 text-neutral-200" : "bg-neutral-950/50 border-neutral-800/50 text-neutral-500"
+                    )}>
+                      {item.id}
+                    </span>
                     <h2 className={cn(
-                      "text-2xl pr-8 transition-colors duration-300",
-                      isOpen ? "text-zinc-50" : "text-zinc-300"
+                      "text-xl md:text-2xl font-medium transition-colors duration-500",
+                      isOpen ? "text-neutral-50" : "text-neutral-300 group-hover:text-neutral-100"
                     )}>
                       {item.question}
                     </h2>
+                  </div>
 
-                    <div className={cn(
-                      "mt-1 shrink-0 text-zinc-500 transition-transform duration-500 ease-in-out",
-                      isOpen ? "rotate-180" : "rotate-0 group-hover:text-zinc-300"
-                    )}>
-                      <CaretDownIcon size={20} />
-                    </div>
-                  </button>
+                  <div className={cn(
+                    "flex-shrink-0 p-3 rounded-full transition-all duration-500 ease-out",
+                    isOpen ? "bg-neutral-800/80 text-neutral-100 rotate-180" : "bg-neutral-800/30 text-neutral-400 group-hover:bg-neutral-800/60"
+                  )}>
+                    <CaretDownIcon size={20} weight="bold" />
+                  </div>
+                </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-6 pb-2">
-                          <div className="flex gap-4">
-                            <span className="text-zinc-700 select-none hidden sm:block">—</span>
-                            <p className="text-lg text-zinc-400 leading-relaxed">
-                              {item.answer}
-                            </p>
-                          </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.5, ease: softEase }}
+                    >
+                      <div className="px-6 pb-8 md:px-8 md:pb-10 pt-0 ml-[4.5rem] md:ml-[6.5rem]">
+                        <p className="text-lg text-neutral-400 font-light leading-relaxed pr-4 md:pr-12">
+                          {item.answer}
+                        </p>
 
-                          {/* Mobile Category display */}
-                          <div className="mt-6 md:hidden">
-                            <span className="text-zinc-600 uppercase tracking-widest text-xs border border-zinc-800 px-3 py-1 rounded-full">
-                              {item.category}
-                            </span>
-                          </div>
+                        <div className="mt-8 flex">
+                          <span className="text-xs font-medium text-neutral-500 px-4 py-2 bg-neutral-950/40 rounded-full border border-neutral-800/50 backdrop-blur-sm">
+                            {item.category}
+                          </span>
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             )
           })}
-        </div>
+        </motion.div>
 
-        {/* Footer CTA */}
+        {/* Soft Footer Card CTA */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          className="mt-32 pt-16 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-8"
+          variants={staggerContainer}
+          className="w-full mt-24"
         >
-          <p className="text-zinc-400 text-lg">Still have questions regarding our process?</p>
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-3 text-zinc-50 border-b border-zinc-700 pb-1 hover:border-zinc-300 transition-colors duration-300 group"
+          <motion.div
+            variants={slideUpItem}
+            className="w-full bg-gradient-to-b from-neutral-900/40 to-transparent border border-neutral-800/40 rounded-[2.5rem] p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left backdrop-blur-sm"
           >
-            <span className="uppercase tracking-widest text-sm">Contact Support</span>
-            <ArrowRightIcon className="group-hover:translate-x-1 transition-transform" />
-          </a>
+            <p className="text-neutral-300 text-xl font-light max-w-sm">
+              Still have questions regarding our process?
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-neutral-100 text-neutral-950 rounded-full font-medium hover:bg-neutral-300 transition-all duration-300 group hover:scale-[1.02] active:scale-[0.98]"
+            >
+              Contact Support
+              <ArrowRightIcon weight="bold" className="group-hover:translate-x-1 transition-transform" />
+            </a>
+          </motion.div>
         </motion.div>
 
       </div>

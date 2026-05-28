@@ -1,9 +1,18 @@
 "use client";
 
 import { LockKeyIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
-import { motion } from "motion/react";
+import { motion, Variants } from "motion/react";
 
-export default function PrivacyPolicy() {
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+  }
+};
+
+export default function PrivacyPolicySoft() {
   const privacyData = [
     {
       title: "Data We Collect",
@@ -58,89 +67,97 @@ export default function PrivacyPolicy() {
   ];
 
   return (
-    <section className="min-h-screen bg-zinc-950 text-zinc-50 font-sans py-24 md:py-32 selection:bg-zinc-800 selection:text-zinc-50">
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
+    <section className="min-h-screen bg-[#0a0a0a] text-neutral-200 font-sans selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
 
-        {/* Header Section */}
+      {/* 1. HERO: Centered, soft, flowing glass header */}
+      <div className="pt-40 pb-24 px-6 md:px-12 max-w-4xl mx-auto flex flex-col items-center text-center">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-24 md:mb-32 border-b border-zinc-800 pb-16"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="mb-8"
         >
-          <div className="flex items-center gap-3 text-zinc-400 mb-8">
-            <LockKeyIcon size={24} />
-            <span className="uppercase tracking-widest text-sm">Legal Framework</span>
-          </div>
-
-          <h1 className="text-4xl md:text-6xl tracking-tight text-zinc-50 mb-8">
-            Privacy Protocol
-          </h1>
-
-          <div className="flex items-center gap-3 text-zinc-500">
-            <span className="w-2 h-2 rounded-full bg-emerald-500/50 animate-pulse" />
-            <span className="text-sm tracking-wide">Last Revised: March 21, 2026</span>
-          </div>
+          <span className="inline-flex items-center gap-3 px-5 py-2 bg-neutral-900/50 border border-neutral-800/60 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm">
+            <LockKeyIcon size={16} weight="regular" className="text-neutral-300" />
+            Legal Framework
+          </span>
         </motion.div>
 
-        {/* Privacy Data Split-Row Layout */}
-        <div className="flex flex-col">
-          {privacyData.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-b border-zinc-900 group"
-            >
+        <motion.h1
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="text-5xl md:text-7xl font-medium tracking-tight text-neutral-50 mb-10"
+        >
+          Privacy Protocol
+        </motion.h1>
 
-              {/* Left Column: Number and Title */}
-              <div className="md:col-span-4 flex flex-col gap-2">
-                <span className="font-mono text-zinc-600 text-sm">
-                  /{String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-2xl text-zinc-200 group-hover:text-zinc-50 transition-colors duration-300">
-                  {item.title}
-                </h2>
-              </div>
-
-              {/* Right Column: Content */}
-              <div className="md:col-span-8">
-                <div className="text-lg text-zinc-400 leading-relaxed">
-                  {Array.isArray(item.content) ? (
-                    <div className="flex flex-col gap-4">
-                      {item.content.map((line, i) => (
-                        <div key={i} className="flex gap-4">
-                          <span className="text-zinc-700 select-none">—</span>
-                          <span className="text-zinc-300">{line}</span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-zinc-300">{item.content}</p>
-                  )}
-
-                  {/* Email Link */}
-                  {item.email && (
-                    <div className="mt-8">
-                      <a
-                        href={`mailto:${item.email}`}
-                        className="inline-flex items-center gap-3 text-zinc-50 border-b border-zinc-700 pb-1 hover:border-zinc-300 transition-colors duration-300"
-                      >
-                        <EnvelopeSimpleIcon size={20} />
-                        <span>{item.email}</span>
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-            </motion.div>
-          ))}
-        </div>
-
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="flex items-center gap-3 bg-neutral-900/30 px-5 py-2.5 rounded-[1.5rem] border border-neutral-800/40 backdrop-blur-sm"
+        >
+          <span className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
+          <span className="text-sm font-medium text-neutral-400">Last Revised: March 21, 2026</span>
+        </motion.div>
       </div>
+
+      {/* 2. CONTENT: Floating glass-morphic cards */}
+      <div className="max-w-4xl mx-auto px-6 md:px-12 pb-32 flex flex-col gap-6">
+        {privacyData.map((item, index) => (
+          <motion.div
+            key={index}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-10%" }}
+            variants={fadeUp}
+            className="bg-neutral-900/20 border border-neutral-800/40 rounded-[2rem] p-8 md:p-12 flex flex-col md:flex-row gap-6 md:gap-12 hover:bg-neutral-900/40 transition-all duration-500 group"
+          >
+            {/* Left Column: Number and Title */}
+            <div className="md:w-1/3 flex flex-col items-start gap-5">
+              <span className="text-neutral-500 font-medium text-sm px-3 py-1 bg-neutral-800/30 rounded-full border border-neutral-800/30">
+                0{index + 1}
+              </span>
+              <h2 className="text-2xl font-medium text-neutral-200 group-hover:text-neutral-50 transition-colors duration-300">
+                {item.title}
+              </h2>
+            </div>
+
+            {/* Right Column: Content */}
+            <div className="md:w-2/3">
+              <div className="text-lg font-light text-neutral-400 leading-relaxed">
+                {Array.isArray(item.content) ? (
+                  <div className="flex flex-col gap-4">
+                    {item.content.map((line, i) => (
+                      <div key={i} className="flex gap-4">
+                        <span className="text-neutral-600 select-none">—</span>
+                        <span className="text-neutral-300">{line}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-neutral-300">{item.content}</p>
+                )}
+
+                {/* Contact Email: Soft Pill Button Style */}
+                {item.email && (
+                  <div className="mt-8">
+                    <a
+                      href={`mailto:${item.email}`}
+                      className="inline-flex items-center gap-3 px-6 py-3 bg-neutral-800/30 hover:bg-neutral-800/60 text-neutral-200 rounded-full border border-neutral-700/50 hover:border-neutral-500 transition-all duration-300 shadow-sm"
+                    >
+                      <EnvelopeSimpleIcon size={20} weight="light" />
+                      <span className="text-base font-medium">{item.email}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
     </section>
   );
 }

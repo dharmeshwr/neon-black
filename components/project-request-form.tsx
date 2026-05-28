@@ -84,7 +84,7 @@ export default function ProjectRequestForm({
             <h2 className="mt-3 text-4xl md:text-5xl font-light uppercase tracking-tight leading-[1.1]">
               Tell us about
               <br />
-              <span className="text-zinc-600">your vision.</span>
+              your vision.
             </h2>
             <p className="mt-8 text-zinc-400 font-light leading-relaxed max-w-sm">
               Fill in the brief below and our team will review your project
@@ -125,7 +125,7 @@ export default function ProjectRequestForm({
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-6 border border-zinc-900 p-8 md:p-10"
+                className="flex flex-col gap-6 border border-zinc-900 p-8 md:p-10 rounded-lg"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField label="Full Name" required>
@@ -133,7 +133,7 @@ export default function ProjectRequestForm({
                       required
                       name="name"
                       placeholder="Jane Doe"
-                      className="form-input"
+                      className="form-input rounded-lg"
                     />
                   </FormField>
                   <FormField label="Email Address" required>
@@ -142,7 +142,7 @@ export default function ProjectRequestForm({
                       type="email"
                       name="email"
                       placeholder="jane@company.com"
-                      className="form-input"
+                      className="form-input rounded-lg"
                     />
                   </FormField>
                 </div>
@@ -153,14 +153,14 @@ export default function ProjectRequestForm({
                       type="tel"
                       name="phone"
                       placeholder="+91 98765 43210"
-                      className="form-input"
+                      className="form-input rounded-lg"
                     />
                   </FormField>
                   <FormField label="Company / Organisation">
                     <input
                       name="company"
                       placeholder="Acme Corp"
-                      className="form-input"
+                      className="form-input rounded-lg"
                     />
                   </FormField>
                 </div>
@@ -170,7 +170,7 @@ export default function ProjectRequestForm({
                     required
                     name="service"
                     defaultValue={defaultService ?? ""}
-                    className="form-input"
+                    className="form-input rounded-lg"
                   >
                     {!defaultService && (
                       <option value="" disabled>
@@ -191,7 +191,7 @@ export default function ProjectRequestForm({
                       required
                       name="budget"
                       defaultValue=""
-                      className="form-input"
+                      className="form-input rounded-lg"
                     >
                       <option value="" disabled>
                         Select range
@@ -208,7 +208,7 @@ export default function ProjectRequestForm({
                       required
                       name="timeline"
                       defaultValue=""
-                      className="form-input"
+                      className="form-input rounded-lg"
                     >
                       <option value="" disabled>
                         Select timeline
@@ -228,13 +228,13 @@ export default function ProjectRequestForm({
                     name="description"
                     rows={5}
                     placeholder="Describe what you're looking to build, key requirements, and any constraints we should know about..."
-                    className="form-input resize-none"
+                    className="form-input resize-none rounded-lg"
                   />
                 </FormField>
 
                 <button
                   type="submit"
-                  className="group mt-2 flex items-center justify-between border border-zinc-700 px-8 py-4 text-sm font-medium uppercase tracking-widest hover:bg-zinc-50 hover:text-zinc-950 transition-all duration-300"
+                  className="group mt-2 flex items-center justify-between border border-zinc-700 rounded-lg px-8 py-4 text-sm font-medium uppercase tracking-widest hover:bg-zinc-50 hover:text-zinc-950 transition-all duration-300"
                 >
                   Submit Project Brief
                   <ArrowRightIcon
