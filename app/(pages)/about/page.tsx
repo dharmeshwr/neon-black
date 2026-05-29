@@ -97,7 +97,7 @@ export default function AboutDarkSoft() {
         </motion.div>
 
         <motion.h1 variants={slideUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-8 text-neutral-50">
-          Engineer <span className="text-highlight">Success.</span>
+          Engineer <br /> <span className="text-highlight">Success.</span>
         </motion.h1>
 
         <motion.p variants={slideUp} className="text-neutral-400 text-xl md:text-2xl max-w-2xl font-light mb-14 leading-relaxed">

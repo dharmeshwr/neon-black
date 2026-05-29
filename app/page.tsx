@@ -6,25 +6,14 @@ import ProjectRequestForm from "@/components/project-request-form";
 import Services from "@/components/services";
 import Testimonials from "@/components/testimonials";
 import Values from "@/components/values";
-import AuraRing from '@/components/glow';
+import HomeAuraRing from "@/components/home-aura-ring";
 
 export default function Home() {
   return (
     <main>
       <div className="min-h-screen flex flex-col w-full relative">
         <Navbar />
-        <AuraRing
-          speed={1}
-          frequency={10}
-          intensity={360}
-          theme={'ocean'}
-          shape={'circle'}
-          scale={0.8}
-          offsetX={0}
-          offsetY={0}
-          transparent={false}
-          backgroundColor={'#000000'}
-        />
+        <HomeAuraRing />
         <HeroSectionClient />
       </div>
       <Services />

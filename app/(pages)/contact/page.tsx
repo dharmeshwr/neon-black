@@ -57,10 +57,10 @@ export default function ContactDarkSoft() {
     {
       id: "phone",
       label: "Direct Voice Line",
-      value: "+91 6393883301",
+      value: "+91 8318060162",
       sub: "Mon–Fri, 10:00–18:00 IST",
       action: "Initiate Call",
-      href: "tel:+916393883301",
+      href: "tel:+918318060162",
       icon: PhoneCallIcon
     }
   ];

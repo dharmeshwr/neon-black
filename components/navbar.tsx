@@ -100,7 +100,7 @@ export default function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-4 -translate-x-1/2 left-1/2 z-50 backdrop-blur-md font-sans rounded-full border-2 border-foreground/15 transition-all duration-300 ease-out",
+          "fixed top-4 -translate-x-1/2 left-1/2 z-50 hidden backdrop-blur-md font-sans rounded-full border-2 border-foreground/15 transition-all duration-300 ease-out md:block",
           isNavHidden && !isMobileMenuOpen
             ? "-translate-y-24 opacity-0 pointer-events-none"
             : "translate-y-0 opacity-100",
@@ -149,25 +149,59 @@ export default function Navbar() {
                 ))}
               </div>
             </div>
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden z-50 p-2 text-foreground"
-              aria-label="Toggle Menu"
-            >
-              {isMobileMenuOpen ? <XIcon size={28} /> : <ListIcon size={28} />}
-            </button>
           </div>
+        </div>
+      </nav>
+
+      <nav
+        className={cn(
+          "fixed top-4 left-0 z-50 w-full px-4 font-sans transition-all duration-300 ease-out md:hidden",
+          isNavHidden && !isMobileMenuOpen
+            ? "-translate-y-24 opacity-0 pointer-events-none"
+            : "translate-y-0 opacity-100"
+        )}
+      >
+        <div
+          className={cn(
+            "flex h-12 w-full items-center justify-between rounded-full border-2 border-foreground/15 px-4 backdrop-blur-md",
+            isHero ? "bg-transparent" : "bg-background/50"
+          )}
+        >
+          <Link
+            href="/"
+            className="z-50 flex h-10 w-10 items-center justify-center"
+            onClick={closeMobileMenu}
+            aria-label="Go to homepage"
+          >
+            <Image
+              src="/small_logo.png"
+              alt="Logo"
+              width={40}
+              height={40}
+              priority
+            />
+          </Link>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="z-50 flex h-10 w-10 items-center justify-center text-foreground"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-menu"
+          >
+            {isMobileMenuOpen ? <XIcon size={28} /> : <ListIcon size={28} />}
+          </button>
         </div>
       </nav>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-navigation-menu"
             initial="hidden"
             animate="visible"
             exit="exit"
             variants={mobileMenuVariants}
-            className="fixed inset-0 z-40 bg-background text-foreground md:hidden flex flex-col pt-32 px-6"
+            className="fixed inset-0 z-40 bg-background/55 text-foreground backdrop-blur-lg md:hidden flex flex-col pt-32 px-6"
           >
             <div className="flex flex-col gap-6">
               <motion.div
@@ -226,6 +260,21 @@ export default function Navbar() {
 function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [isOpen]);
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
@@ -252,6 +301,10 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     }
   };
 
+  const labelClass = "text-xs font-semibold text-neutral-400";
+  const inputClass =
+    "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-neutral-600 focus:border-highlight/70 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(32,140,239,0.12)]";
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -261,22 +314,23 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[60] font-sans bg-neutral-900/40 backdrop-blur-md"
+            className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-xl"
           />
 
-          <div className="fixed inset-0 z-[70] flex **:font-sans items-center justify-center p-4 pointer-events-none">
+          <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-3 py-4 font-sans pointer-events-none md:p-6">
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              initial={{ scale: 0.96, opacity: 0, y: 24 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              exit={{ scale: 0.96, opacity: 0, y: 24 }}
               transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
-              className="bg-background w-full max-w-lg shadow-2xl rounded-[2rem] p-8 md:p-10 pointer-events-auto relative overflow-hidden"
+              className="relative grid max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-background shadow-2xl pointer-events-auto md:max-w-4xl md:grid-cols-[0.9fr_1.1fr] md:overflow-hidden"
             >
               <button
                 onClick={onClose}
-                className="absolute top-6 right-6 p-2 text-neutral-400 hover:text-foreground hover:bg-neutral-100 rounded-full transition-all"
+                aria-label="Close booking modal"
+                className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-neutral-300 transition-all hover:border-white/20 hover:bg-white/[0.08] hover:text-foreground md:right-4 md:top-4 md:h-10 md:w-10"
               >
-                <XIcon size={24} />
+                <XIcon size={22} />
               </button>
 
               <AnimatePresence mode="wait">
@@ -286,13 +340,15 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="flex flex-col items-center justify-center py-12 text-center"
+                    className="col-span-full flex min-h-[420px] flex-col items-center justify-center px-8 py-12 text-center"
                   >
-                    <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 mb-6">
+                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
                       <CheckCircleIcon size={40} weight="duotone" />
                     </div>
-                    <h3 className="text-3xl font-medium mb-2 tracking-tight">Request Received.</h3>
-                    <p className="text-neutral-500">Our team will coordinate a schedule shortly.</p>
+                    <h3 className="mb-3 text-3xl font-semibold">Request received.</h3>
+                    <p className="max-w-sm text-sm leading-6 text-neutral-400">
+                      Our team will coordinate a schedule shortly.
+                    </p>
                   </motion.div>
                 ) : (
                   <motion.div
@@ -300,85 +356,125 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
+                    className="contents"
                   >
-                    <div className="mb-8">
-                      <span className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2 block">
-                        Consultation
-                      </span>
-                      <h2 className="text-3xl md:text-4xl font-light tracking-tight">
-                        Book a <span className="text-neutral-400">Call.</span>
-                      </h2>
+                    <div className="hidden flex-col justify-between gap-8 border-r border-white/10 bg-white/[0.03] p-8 md:flex">
+                      <div>
+                        <div className="mb-6 flex items-center gap-3">
+                          <Image
+                            src="/small_logo.png"
+                            alt="Neon Black"
+                            width={44}
+                            height={44}
+                          />
+                          <span className="text-sm font-semibold text-neutral-300">Neon Black</span>
+                        </div>
+                        <p className="mb-3 text-sm font-semibold text-highlight">Consultation</p>
+                        <h2 className="max-w-xs text-3xl font-semibold leading-tight md:text-4xl">
+                          Tell us what you want to build.
+                        </h2>
+                        <p className="mt-4 max-w-sm text-sm leading-6 text-neutral-400">
+                          Share the essentials and we will follow up with a focused project call.
+                        </p>
+                      </div>
+
+                      <div className="divide-y divide-white/10 border-y border-white/10 text-sm text-neutral-300">
+                        <div className="flex items-center justify-between gap-4 py-3">
+                          <span className="text-neutral-500">Format</span>
+                          <span>Discovery call</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-4 py-3">
+                          <span className="text-neutral-500">Focus</span>
+                          <span>Scope and timeline</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-4 py-3">
+                          <span className="text-neutral-500">Response</span>
+                          <span>Within 24 hours</span>
+                        </div>
+                      </div>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                      <div className="space-y-1.5">
-                        <label htmlFor="name" className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 ml-1">Full Name</label>
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-5 pt-14 md:gap-5 md:p-8">
+                      <div className="md:hidden">
+                        <p className="mb-2 text-sm font-semibold text-highlight">Consultation</p>
+                        <h2 className="max-w-[15rem] text-2xl font-semibold leading-tight">
+                          Tell us what you want to build.
+                        </h2>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label htmlFor="name" className={labelClass}>Full name</label>
                         <input
                           required
                           name="name"
                           id="name"
-                          placeholder="Ex. John Doe"
-                          className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-neutral-900 focus:ring-0 outline-none transition-all placeholder:text-neutral-300"
+                          autoComplete="name"
+                          placeholder="John Doe"
+                          className={inputClass}
                         />
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-1.5">
-                          <label htmlFor="email" className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 ml-1">Email Address</label>
+                        <div className="space-y-2">
+                          <label htmlFor="email" className={labelClass}>Email address</label>
                           <input
                             required
                             type="email"
                             name="email"
                             id="email"
+                            autoComplete="email"
                             placeholder="john@company.com"
-                            className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-neutral-900 focus:ring-0 outline-none transition-all placeholder:text-neutral-300"
+                            className={inputClass}
                           />
                         </div>
-                        <div className="space-y-1.5">
-                          <label htmlFor="phone" className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 ml-1">Contact No.</label>
+                        <div className="space-y-2">
+                          <label htmlFor="phone" className={labelClass}>Contact number</label>
                           <input
                             required
                             type="tel"
                             name="phone"
                             id="phone"
+                            autoComplete="tel"
                             placeholder="+1 (555) 000-0000"
-                            className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-neutral-900 focus:ring-0 outline-none transition-all placeholder:text-neutral-300"
+                            className={inputClass}
                           />
                         </div>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <label htmlFor="message" className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 ml-1">Brief Context</label>
+                      <div className="space-y-2">
+                        <label htmlFor="message" className={labelClass}>Brief context</label>
                         <textarea
                           required
                           name="message"
                           id="message"
                           rows={3}
-                          placeholder="Tell us about your project requirements..."
-                          className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-neutral-900 focus:ring-0 outline-none transition-all resize-none placeholder:text-neutral-300"
+                          placeholder="Tell us about the product, website, automation, or workflow you need."
+                          className={cn(inputClass, "min-h-24 resize-none md:min-h-32")}
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="mt-4 w-full bg-neutral-900 text-white font-bold text-xs uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-neutral-800 active:scale-[0.98] transition-all disabled:opacity-70 disabled:pointer-events-none group"
+                        className="group mt-2 flex w-full items-center justify-center gap-3 rounded-2xl bg-highlight px-5 py-4 text-sm font-semibold text-white transition-all hover:bg-[#3a9cff] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-70"
                       >
                         {status === "loading" ? (
                           <>
                             <CircleNotchIcon size={18} className="animate-spin" />
-                            <span>Processing...</span>
+                            <span>Sending request...</span>
                           </>
                         ) : (
                           <>
-                            <span>Confirm Schedule</span>
+                            <span>Request a call</span>
                             <ArrowRightIcon size={16} className="group-hover:translate-x-1 transition-transform" />
                           </>
                         )}
                       </button>
 
                       {status === "error" && (
-                        <p className="text-red-500 text-xs text-center font-medium">Network error. Please try again.</p>
+                        <p className="text-center text-xs font-medium text-red-400">
+                          Network error. Please try again.
+                        </p>
                       )}
                     </form>
                   </motion.div>

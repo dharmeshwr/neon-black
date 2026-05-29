@@ -20,24 +20,7 @@ const stagger: Variants = {
 
 export default function ServiceDetailClient({ service }: { service: ServiceDetail }) {
   return (
-    <div className="bg-[#0a0a0a] text-neutral-200 font-sans min-h-screen selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
-
-      {/* ── Back link ── */}
-      <div className="px-6 md:px-12 pt-12 max-w-7xl mx-auto flex justify-center md:justify-start">
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-3 px-5 py-2.5 bg-neutral-900/40 border border-neutral-800/50 rounded-full text-sm font-medium text-neutral-400 backdrop-blur-md shadow-sm hover:bg-neutral-900 hover:text-neutral-100 transition-all group"
-        >
-          <div className="p-1.5 bg-neutral-800/60 rounded-full group-hover:bg-neutral-700/60 transition-colors">
-            <ArrowLeftIcon
-              size={14}
-              className="group-hover:-translate-x-0.5 transition-transform"
-            />
-          </div>
-          All Services
-        </Link>
-      </div>
-
+    <div className="bg-[#0a0a0a] text-neutral-200 font-sans mt-24 min-h-screen selection:bg-neutral-800 selection:text-neutral-50 overflow-hidden">
       {/* ── Hero ── */}
       <section className="px-6 md:px-12 pt-20 pb-32">
         <motion.div
@@ -56,7 +39,7 @@ export default function ServiceDetailClient({ service }: { service: ServiceDetai
           <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-[6.5rem] tracking-tight leading-[1.05] text-neutral-50 font-medium mb-10">
             {service.title.split(" ").map((word, i, arr) =>
               i === arr.length - 1 ? (
-                <span key={i} className="text-neutral-500 font-light italic ml-3">
+                <span key={i} className="ml-3">
                   {word}
                 </span>
               ) : (
