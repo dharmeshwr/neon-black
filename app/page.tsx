@@ -13,7 +13,6 @@ export default function Home() {
     <main>
       <div className="min-h-screen flex flex-col w-full relative">
         <Navbar />
-        <HomeAuraRing />
         <HeroSectionClient />
       </div>
       <Services />
